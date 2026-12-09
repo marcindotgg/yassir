@@ -163,8 +163,7 @@
   border: 1px solid var(--sqb-border);
   border-radius: var(--sqb-radius-sm);
   padding: 6px 10px;
-  box-sizing: border-box;
-  height: var(--sqb-control-h, 36px);
+  height: var(--sqb-control-h);
   line-height: 1.2;
   min-width: 0;
 }
@@ -196,7 +195,9 @@
 .sqb-grow {
   flex: 1 1 0;
 }
-.sqb-label {
+.sqb-label,
+.sqb-dropdown-group,
+.sqb-multiselect-group-label {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -357,7 +358,6 @@
 }
 .sqb-mirror {
   display: block;
-  box-sizing: border-box;
   width: 100%;
   margin: 0;
 }
@@ -381,9 +381,6 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
 }
 .sqb-sheet-foot {
   flex: none;
@@ -499,8 +496,6 @@
  * The rise-in animation makes every section its own stacking context, so a dropdown would sit
  * under the next section whatever its z-index. The section holding the focused field is lifted instead.
  */
-.sqb-sheet-body > :focus-within,
-.sqb-sheet-body > * > :focus-within,
 .sqb-builder > :focus-within,
 .sqb-builder-columns > :focus-within,
 .sqb-builder-column > :focus-within {
@@ -617,11 +612,8 @@
   top: calc(100% + 4px);
   left: 0;
   right: 0;
-  max-height: 260px;
   overflow-y: auto;
-  margin: 0;
   padding: 4px;
-  list-style: none;
   background: var(--sqb-bg);
   border: 1px solid var(--sqb-border);
   border-radius: var(--sqb-radius-sm);
@@ -633,13 +625,9 @@
 }
 .sqb-dropdown-group {
   padding: 6px 7px 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--sqb-text-muted);
 }
-.sqb-dropdown-sublist {
+.sqb-dropdown-sublist,
+.sqb-multiselect-group {
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -708,7 +696,7 @@
   height: 16px;
   flex: none;
   object-fit: contain;
-  filter: var(--sqb-icon-filter);
+  filter: invert(1); /* Scryfall's set symbols are black */
 }
 
 .sqb-multiselect {
@@ -719,8 +707,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 4px;
-  box-sizing: border-box;
-  min-height: var(--sqb-control-h, 36px);
+  min-height: var(--sqb-control-h);
   padding: 3px 24px 3px 6px;
   position: relative;
   background: var(--sqb-bg);
@@ -754,19 +741,8 @@
 .sqb-multiselect-list {
   min-width: 240px;
 }
-.sqb-multiselect-group {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
 .sqb-multiselect-group-label {
   padding: 4px 7px 2px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--sqb-text-muted);
 }
 /* On the legend, not the fieldset, whose top border would run through the legend. */
 .sqb-multiselect-group + .sqb-multiselect-group {

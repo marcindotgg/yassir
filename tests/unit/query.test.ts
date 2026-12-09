@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { describeNode, type SetNameLookup } from '../../src/lib/query-dictionary';
 import { parseQuery, type Term, topLevel } from '../../src/lib/query-parse';
 import { readQuery, removeCondition, writeQuery } from '../../src/lib/query-sync';
-import { buildQuery, EMPTY_QUERY, type QueryState, toggleColorOption } from '../../src/lib/scryfall-syntax';
+import { EMPTY_QUERY, type QueryState, toggleColorOption } from '../../src/lib/scryfall-syntax';
 
 const conditions = (q: string) => topLevel(parseQuery(q)).map((n) => q.slice(n.start, n.end));
 const otherConditions = (q: string) => readQuery(q).otherConditions.map((c) => c.text);
@@ -87,9 +87,9 @@ describe('reading the form out of the query', () => {
     ];
     for (const s of states) {
       const state = { ...EMPTY_QUERY, ...s };
-      const reading = readQuery(buildQuery(state));
+      const reading = readQuery(writeQuery('', state));
       expect(reading.otherConditions).toEqual([]);
-      expect(buildQuery(reading.state)).toBe(buildQuery(state));
+      expect(writeQuery('', reading.state)).toBe(writeQuery('', state));
     }
   });
 
@@ -184,10 +184,10 @@ describe('writing the form into the query', () => {
   });
 
   it('writes a range as both of its bounds', () => {
-    expect(buildQuery({ ...EMPTY_QUERY, year: '2000-2003' })).toBe('year>=2000 year<=2003');
-    expect(buildQuery({ ...EMPTY_QUERY, manaValue: '0.5 .. 2' })).toBe('mv>=0.5 mv<=2');
-    expect(buildQuery({ ...EMPTY_QUERY, year: '2000-' })).toBe('year>=2000');
-    expect(buildQuery({ ...EMPTY_QUERY, power: '-1' })).toBe('pow=-1');
+    expect(writeQuery('', { ...EMPTY_QUERY, year: '2000-2003' })).toBe('year>=2000 year<=2003');
+    expect(writeQuery('', { ...EMPTY_QUERY, manaValue: '0.5 .. 2' })).toBe('mv>=0.5 mv<=2');
+    expect(writeQuery('', { ...EMPTY_QUERY, year: '2000-' })).toBe('year>=2000');
+    expect(writeQuery('', { ...EMPTY_QUERY, power: '-1' })).toBe('pow=-1');
     expect(edit('year=2000 t:elf', { year: '2000-2003' })).toBe('year>=2000 year<=2003 t:elf');
   });
 

@@ -1,4 +1,4 @@
-export interface SearchBox {
+interface SearchBox {
   form: string;
   input: string;
   adornments?: string;

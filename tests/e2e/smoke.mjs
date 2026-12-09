@@ -85,12 +85,6 @@ await step('mounts on the homepage', async () => {
   return 'host element present';
 });
 
-await step('panel matches Scryfall’s dark hero', async () => {
-  const theme = await inPage(() => document.querySelector('scryfall-query-builder').dataset.theme);
-  if (theme !== 'dark') throw new Error(`expected data-theme=dark, got ${theme}`);
-  return 'data-theme=dark';
-});
-
 await step('focusing the search box opens the modal over it', async () => {
   await page.fill('input#q', 't:instant');
   await page.evaluate(() => document.querySelector('input#q').blur());

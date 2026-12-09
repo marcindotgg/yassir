@@ -268,7 +268,7 @@ export function SearchModal({ input, adornments, submit }: SearchModalProps) {
               ref={mirrorRef}
               class="sqb-mirror"
               type="text"
-              name="q"
+              name="query"
               aria-label="Search for cards"
               autocomplete="off"
               autocapitalize="none"
@@ -299,19 +299,17 @@ export function SearchModal({ input, adornments, submit }: SearchModalProps) {
         </div>
 
         <div class="sqb-sheet-body">
-          <section class="sqb-stack">
-            <QueryBuilder
-              query={query.value}
-              state={reading.state}
-              onChange={edit}
-              otherConditions={reading.otherConditions}
-              typing={query.typing}
-              searching={query.searching}
-              setList={setList}
-              onRemove={remove}
-              onSearch={search}
-            />
-          </section>
+          <QueryBuilder
+            query={query.value}
+            state={reading.state}
+            onChange={edit}
+            otherConditions={reading.otherConditions}
+            typing={query.typing}
+            searching={query.searching}
+            setList={setList}
+            onRemove={remove}
+            onSearch={search}
+          />
         </div>
 
         <footer class="sqb-sheet-foot">

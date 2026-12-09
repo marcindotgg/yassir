@@ -42,6 +42,7 @@ Requires Node.js 22 or newer.
 npm install
 npm run dev          # Chrome with live reload (dev:firefox for Firefox)
 npm run build        # production build in dist/ (build:firefox, build:all)
+npm run analyze      # production build plus a bundle size report in stats.html
 npm run typecheck
 npm test             # unit tests (Vitest)
 npm run test:e2e     # smoke test on live scryfall.com

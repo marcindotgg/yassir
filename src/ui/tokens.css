@@ -4,57 +4,21 @@
   --sqb-radius: 10px;
   --sqb-radius-sm: 6px;
   --sqb-control-h: 36px;
-  --sqb-shadow: 0 8px 28px rgba(15, 23, 42, 0.18);
+  --sqb-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
 
-  --sqb-bg: #ffffff;
-  --sqb-bg-muted: #f4f6f8;
-  --sqb-border: #dde3ea;
-  --sqb-text: #0f172a;
-  --sqb-text-muted: #64748b;
-
-  --sqb-primary: #4f46e5;
-  --sqb-primary-soft: #e0e7ff;
-
-  --sqb-action: #5c4a8a;
-  --sqb-action-strong: #493a70;
-  --sqb-action-contrast: #ffffff;
-
-  --sqb-danger: #dc2626;
-  --sqb-ok: #15803d;
-  --sqb-icon-filter: none;
-}
-
-/* data-theme follows the page behind the sheet (src/ui/theme.ts); the OS preference is only the fallback. */
-@media (prefers-color-scheme: dark) {
-  :host(:not([data-theme="light"])) {
-    --sqb-bg: #111827;
-    --sqb-bg-muted: #1f2937;
-    --sqb-border: #374151;
-    --sqb-text: #f3f4f6;
-    --sqb-text-muted: #9ca3af;
-    --sqb-primary: #a5b4fc;
-    --sqb-primary-soft: #312e81;
-    --sqb-action: #b9a8e8;
-    --sqb-action-strong: #d3c7f2;
-    --sqb-action-contrast: #1f1836;
-    --sqb-ok: #4ade80;
-    --sqb-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
-    --sqb-icon-filter: invert(1);
-  }
-}
-
-:host([data-theme="dark"]) {
   --sqb-bg: #111827;
   --sqb-bg-muted: #1f2937;
   --sqb-border: #374151;
   --sqb-text: #f3f4f6;
   --sqb-text-muted: #9ca3af;
+
   --sqb-primary: #a5b4fc;
   --sqb-primary-soft: #312e81;
+
   --sqb-action: #b9a8e8;
   --sqb-action-strong: #d3c7f2;
   --sqb-action-contrast: #1f1836;
+
+  --sqb-danger: #dc2626;
   --sqb-ok: #4ade80;
-  --sqb-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
-  --sqb-icon-filter: invert(1);
 }

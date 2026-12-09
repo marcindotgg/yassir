@@ -190,10 +190,6 @@ export const FIELD_TERMS: Record<FieldId, (state: QueryState) => string[]> = {
   direction: (s) => (s.direction === 'auto' ? [] : [`direction:${s.direction}`]),
 };
 
-export function buildQuery(state: QueryState): string {
-  return FIELDS.flatMap((field) => FIELD_TERMS[field](state)).join(' ');
-}
-
 export type ColorSelection = Pick<QueryState, 'colors' | 'colorless' | 'colorCombos'>;
 
 export type ColorOption =

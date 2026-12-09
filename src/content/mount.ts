@@ -1,7 +1,6 @@
 import { h, render } from 'preact';
 import { type ContentScriptContext, createShadowRootUi } from '#imports';
 import { SearchModal } from '../components/SearchModal';
-import { watchHostTheme } from '../ui/theme';
 import { searchBoxFor } from './selectors';
 
 export async function mountSearchModal(ctx: ContentScriptContext): Promise<() => void> {
@@ -16,8 +15,7 @@ export async function mountSearchModal(ctx: ContentScriptContext): Promise<() =>
     // At the end of <body>, no ancestor of the search form can clip or transform the fixed overlay.
     anchor: 'body',
     append: 'last',
-    onMount: (container, _shadow, host) => {
-      const unwatchTheme = watchHostTheme(host as HTMLElement, form);
+    onMount: (container) => {
       const root = document.createElement('div');
       root.className = 'sqb-root';
       container.append(root);
@@ -25,14 +23,11 @@ export async function mountSearchModal(ctx: ContentScriptContext): Promise<() =>
         h(SearchModal, {
           input,
           adornments: () => (box.adornments ? [...form.querySelectorAll(box.adornments)] : []),
-          submit: () => (form.requestSubmit ? form.requestSubmit() : form.submit()),
+          submit: () => form.requestSubmit(),
         }),
         root,
       );
-      return () => {
-        unwatchTheme();
-        render(null, root);
-      };
+      return () => render(null, root);
     },
     onRemove: (unmount) => unmount?.(),
   });
